@@ -11,7 +11,7 @@ It uses Harmony to skip two functions, so medallions and bonus doors always spaw
 - `MedallionsManager.LoadMedalsFromSave()`
 - `BonusDoor.ActivateFromSave()`
 
-That's all the code does (see `Class1.cs`). **The mod's code never touches your save files directly; it only skips two load functions.**. Remove the mod and the game behaves as normal.
+That's all the code does (see `Class1.cs`). **The mod's code never touches your save files directly; it only skips two load functions.** Remove the mod and the game behaves as normal.
 
 ## Installation
 1. Install [MelonLoader](https://github.com/LavaGang/MelonLoader) (version used: v0.7.3) on `The Pogo Witch.exe` with the official installer.
