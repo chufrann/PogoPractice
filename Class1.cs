@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using Il2Cpp;
 using MelonLoader;
 
@@ -11,7 +11,7 @@ namespace PogoPractice
     {
         public override void OnInitializeMelon()
         {
-            LoggerInstance.Msg("PogoPractice cargado");
+            LoggerInstance.Msg("PogoPractice loaded");
         }
     }
 
@@ -25,5 +25,27 @@ namespace PogoPractice
     public static class SkipDoorLoad
     {
         public static bool Prefix() => false;
+    }
+
+    [HarmonyPatch(typeof(SaveSystem), "SaveData")]
+    public static class DedupMedals
+    {
+        public static void Prefix(SaveSystem __instance)
+        {
+            var d = __instance.data;
+            if (d == null) return;
+            Dedup(d.medallions);
+            Dedup(d.deliveredMedals);
+        }
+
+        static void Dedup(Il2CppSystem.Collections.Generic.List<int> list)
+        {
+            if (list == null) return;
+            var seen = new System.Collections.Generic.HashSet<int>();
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (!seen.Add(list[i])) { list.RemoveAt(i); i--; }
+            }
+        }
     }
 }
