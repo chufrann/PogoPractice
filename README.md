@@ -6,12 +6,12 @@ Practice mod for **The Pogo Witch** (speedrun practice for *Individual Levels: A
 After you collect every medallion and use every bonus door in your first playthrough, the game saves that progress. When you replay levels from the Nexus, they no longer spawn, so these categories can't be practiced.
 
 ## What the mod does
-It uses Harmony to skip two functions, so medallions and bonus doors always spawn in the Nexus:
+It uses Harmony to patch three functions:
 
-- `MedallionsManager.LoadMedalsFromSave()`
-- `BonusDoor.ActivateFromSave()`
+- `MedallionsManager.LoadMedalsFromSave()` and `BonusDoor.ActivateFromSave()` are skipped, so medallions and bonus doors always spawn in the Nexus.
+- `SaveSystem.SaveData()` gets a small prefix that removes duplicate entries from the `medallions` and `deliveredMedals` lists right before the game saves. Without it, re-collecting medallions would inflate the counter on the profile screen (e.g. 59/26).
 
-That's all the code does (see `Class1.cs`). **The mod's code never touches your save files directly; it only skips two load functions.** Remove the mod and the game behaves as normal.
+That is the only change the code makes to your save data (see `Class1.cs`). Remove the mod and the game behaves as normal.
 
 ## Installation
 1. Install [MelonLoader](https://github.com/LavaGang/MelonLoader) (version used: v0.7.3) on `The Pogo Witch.exe` with the official installer.
